@@ -26,3 +26,11 @@ def validate(df):
         raise ValueError("Incomplete text")
     if "winner" in df and set(df.winner) != {"model_a", "model_b"}:
         raise ValueError("Unexpected winner")
+
+
+def split_pairs(df):
+    groups = df.prompt.str.strip().str.casefold()
+    split = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=SEED)
+    fit, val = next(split.split(df, groups=groups))
+    assert set(groups.iloc[fit]).isdisjoint(groups.iloc[val])
+    return fit, val
