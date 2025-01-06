@@ -19,3 +19,10 @@ def read_pairs(split):
     if not df.id.is_unique or df.empty:
         raise ValueError("Expected one pair per ID")
     return df
+
+
+def validate(df):
+    if df[["prompt", "response_a", "response_b"]].isna().any().any():
+        raise ValueError("Incomplete text")
+    if "winner" in df and set(df.winner) != {"model_a", "model_b"}:
+        raise ValueError("Unexpected winner")
