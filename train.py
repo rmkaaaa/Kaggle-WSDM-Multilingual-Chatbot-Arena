@@ -34,3 +34,8 @@ def split_pairs(df):
     fit, val = next(split.split(df, groups=groups))
     assert set(groups.iloc[fit]).isdisjoint(groups.iloc[val])
     return fit, val
+
+
+def features(prompt, reply):
+    x = pd.DataFrame(index=reply.index)
+    x["chars"] = np.log1p(reply.str.len())
