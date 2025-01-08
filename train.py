@@ -39,3 +39,5 @@ def split_pairs(df):
 def features(prompt, reply):
     x = pd.DataFrame(index=reply.index)
     x["chars"] = np.log1p(reply.str.len())
+    x["words"] = np.log1p(reply.str.count(r"\S+"))
+    x["lines"] = np.log1p(reply.str.count("\n"))
