@@ -43,3 +43,5 @@ def features(prompt, reply):
     x["lines"] = np.log1p(reply.str.count("\n"))
     x["code"] = reply.str.count("```").clip(upper=6)
     x["items"] = np.log1p(reply.str.count(r"(?m)^\s*(?:[-*]|\d+[.)]) "))
+    x["headings"] = np.log1p(reply.str.count(r"(?m)^#+ "))
+    x["bold"] = np.log1p(reply.str.count(r"\*\*"))
