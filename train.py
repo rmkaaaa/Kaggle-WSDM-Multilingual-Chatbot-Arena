@@ -56,3 +56,7 @@ def features(prompt, reply):
 
     x["diversity"], x["coverage"] = zip(*map(lexical, prompt, reply))
     return x
+
+
+def compare(df):
+    return features(df.prompt, df.response_a) - features(df.prompt, df.response_b)
