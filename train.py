@@ -48,3 +48,11 @@ def features(prompt, reply):
     size = reply.str.len().clip(lower=1)
     x["digits"] = reply.str.count(r"\d") / size
     x["questions"] = reply.str.count("[?？]") / size
+    def lexical(q, a):
+        words = re.findall(r"\w+", a.casefold())
+        keys = set(re.findall(r"\w+", q.casefold()))
+        vocab = set(words)
+        return len(vocab) / max(1, len(words)), len(keys & vocab) / max(1, len(keys))
+
+    x["diversity"], x["coverage"] = zip(*map(lexical, prompt, reply))
+    return x
