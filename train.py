@@ -45,3 +45,6 @@ def features(prompt, reply):
     x["items"] = np.log1p(reply.str.count(r"(?m)^\s*(?:[-*]|\d+[.)]) "))
     x["headings"] = np.log1p(reply.str.count(r"(?m)^#+ "))
     x["bold"] = np.log1p(reply.str.count(r"\*\*"))
+    size = reply.str.len().clip(lower=1)
+    x["digits"] = reply.str.count(r"\d") / size
+    x["questions"] = reply.str.count("[?？]") / size
