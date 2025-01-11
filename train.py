@@ -60,3 +60,7 @@ def features(prompt, reply):
 
 def compare(df):
     return features(df.prompt, df.response_a) - features(df.prompt, df.response_b)
+
+
+def mirrored(x, y):
+    return pd.concat([x, -x], ignore_index=True), np.r_[y, 1 - y]
