@@ -64,3 +64,7 @@ def compare(df):
 
 def mirrored(x, y):
     return pd.concat([x, -x], ignore_index=True), np.r_[y, 1 - y]
+
+
+def linear():
+    return make_pipeline(StandardScaler(), LogisticRegression(fit_intercept=False))
