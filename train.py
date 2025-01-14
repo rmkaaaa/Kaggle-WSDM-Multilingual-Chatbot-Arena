@@ -68,3 +68,8 @@ def mirrored(x, y):
 
 def linear():
     return make_pipeline(StandardScaler(), LogisticRegression(fit_intercept=False))
+
+
+def trees():
+    return HistGradientBoostingClassifier(max_leaf_nodes=15, max_iter=120,
+                                          l2_regularization=2, random_state=SEED)
