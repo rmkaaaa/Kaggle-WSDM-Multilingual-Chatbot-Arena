@@ -73,3 +73,9 @@ def linear():
 def trees():
     return HistGradientBoostingClassifier(max_leaf_nodes=15, max_iter=120,
                                           l2_regularization=2, random_state=SEED)
+
+
+def predict(model, x):
+    a = model.predict_proba(x)[:, 1]
+    b = model.predict_proba(-x)[:, 1]
+    return (a + 1 - b) / 2
