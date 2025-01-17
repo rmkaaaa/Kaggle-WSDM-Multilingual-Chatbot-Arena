@@ -79,3 +79,7 @@ def predict(model, x):
     a = model.predict_proba(x)[:, 1]
     b = model.predict_proba(-x)[:, 1]
     return (a + 1 - b) / 2
+
+
+def score(y, p):
+    return {"accuracy": accuracy_score(y, p > 0.5), "log_loss": log_loss(y, p)}
