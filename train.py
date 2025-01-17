@@ -83,3 +83,11 @@ def predict(model, x):
 
 def score(y, p):
     return {"accuracy": accuracy_score(y, p > 0.5), "log_loss": log_loss(y, p)}
+
+
+def evaluate(x, y, fit, val):
+    truth = y[val]
+    base = np.full(len(val), y[fit].mean())
+    results = {"prior": score(truth, base)}
+    length = x.iloc[val].chars.to_numpy()
+    results["longer"] = score(truth, np.where(length > 0, 0.6, 0.4))
