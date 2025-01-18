@@ -91,3 +91,8 @@ def evaluate(x, y, fit, val):
     results = {"prior": score(truth, base)}
     length = x.iloc[val].chars.to_numpy()
     results["longer"] = score(truth, np.where(length > 0, 0.6, 0.4))
+    predictions = {}
+    for label, block, model in [("length", x[["chars"]], linear()),
+                                ("style", x, linear()), ("trees", x, trees())]:
+        model.fit(*mirrored(block.iloc[fit], y[fit]))
+        predictions[label] = predict(model, block.iloc[val])
