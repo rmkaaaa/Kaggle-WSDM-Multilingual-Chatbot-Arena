@@ -96,3 +96,6 @@ def evaluate(x, y, fit, val):
                                 ("style", x, linear()), ("trees", x, trees())]:
         model.fit(*mirrored(block.iloc[fit], y[fit]))
         predictions[label] = predict(model, block.iloc[val])
+    predictions["blend"] = (predictions["style"] + predictions["trees"]) / 2
+    results.update({key: score(truth, p) for key, p in predictions.items()})
+    return pd.DataFrame(results).T, predictions
