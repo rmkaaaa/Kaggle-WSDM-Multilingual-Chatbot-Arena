@@ -99,3 +99,9 @@ def evaluate(x, y, fit, val):
     predictions["blend"] = (predictions["style"] + predictions["trees"]) / 2
     results.update({key: score(truth, p) for key, p in predictions.items()})
     return pd.DataFrame(results).T, predictions
+
+
+def breakdown(languages, y, p):
+    rows = pd.DataFrame({"language": languages, "correct": (p > 0.5) == y})
+    summary = rows.groupby("language").correct.agg(["size", "mean"])
+    return summary.sort_values("size", ascending=False).head(12)
