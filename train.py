@@ -105,3 +105,14 @@ def breakdown(languages, y, p):
     rows = pd.DataFrame({"language": languages, "correct": (p > 0.5) == y})
     summary = rows.groupby("language").correct.agg(["size", "mean"])
     return summary.sort_values("size", ascending=False).head(12)
+
+
+def refit(name, x, y, test):
+    if name == "prior":
+        return np.full(len(test), y.mean())
+    if name == "longer":
+        return np.where(test.chars > 0, 0.6, 0.4)
+    if name == "length":
+        x, test = x[["chars"]], test[["chars"]]
+    models = [linear(), trees()] if name == "blend" else [trees() if name == "trees" else linear()]
+    return np.mean([predict(m.fit(*mirrored(x, y)), test) for m in models], axis=0)
