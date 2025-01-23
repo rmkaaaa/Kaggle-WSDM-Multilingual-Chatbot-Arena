@@ -116,3 +116,11 @@ def refit(name, x, y, test):
         x, test = x[["chars"]], test[["chars"]]
     models = [linear(), trees()] if name == "blend" else [trees() if name == "trees" else linear()]
     return np.mean([predict(m.fit(*mirrored(x, y)), test) for m in models], axis=0)
+
+
+def submit(test, p):
+    sample = pd.read_csv(DATA / "sample_submission.csv")
+    if not np.array_equal(test.id, sample.id) or not np.isfinite(p).all():
+        raise ValueError("Invalid predictions or test order")
+    sample["winner"] = np.where(p > 0.5, "model_a", "model_b")
+    sample.to_csv("submission.csv", index=False)
