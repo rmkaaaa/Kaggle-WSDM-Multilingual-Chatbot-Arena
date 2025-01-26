@@ -10,3 +10,8 @@ class PairTests(unittest.TestCase):
         df = pd.DataFrame({"prompt": ["One ", "one", "Two", "Three", "four"]})
         fit, val = t.split_pairs(df)
         self.assertEqual(0 in fit, 1 in fit)
+
+    def test_bad_label(self):
+        df = pd.DataFrame(dict(prompt=["q"], response_a=["a"], response_b=["b"], winner=["tie"]))
+        with self.assertRaises(ValueError):
+            t.validate(df)
