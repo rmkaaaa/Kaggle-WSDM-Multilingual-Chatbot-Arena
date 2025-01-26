@@ -124,3 +124,22 @@ def submit(test, p):
         raise ValueError("Invalid predictions or test order")
     sample["winner"] = np.where(p > 0.5, "model_a", "model_b")
     sample.to_csv("submission.csv", index=False)
+
+
+def main():
+    train, test = read_pairs("train"), read_pairs("test")
+    validate(train)
+    validate(test)
+    fit, val = split_pairs(train)
+    x, y = compare(train), train.winner.eq("model_a").to_numpy(dtype=int)
+    results, preds = evaluate(x, y, fit, val)
+    best = results.accuracy.idxmax()
+    print(len(fit), len(val), best, results)
+    results.to_csv("scores.csv", float_format="%.6f")
+    report = breakdown(train.language.iloc[val].values, y[val], preds["blend"])
+    report.to_csv("languages.csv", float_format="%.6f")
+    submit(test, refit(best, x, y, compare(test)))
+
+
+if __name__ == "__main__":
+    main()
