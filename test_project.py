@@ -15,3 +15,7 @@ class PairTests(unittest.TestCase):
         df = pd.DataFrame(dict(prompt=["q"], response_a=["a"], response_b=["b"], winner=["tie"]))
         with self.assertRaises(ValueError):
             t.validate(df)
+
+    def test_empty(self):
+        x = t.features(pd.Series(["тест", "问"]), pd.Series(["", "答"]))
+        self.assertTrue(np.isfinite(x).all().all())
