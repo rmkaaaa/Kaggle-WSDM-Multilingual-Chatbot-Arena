@@ -19,3 +19,8 @@ class PairTests(unittest.TestCase):
     def test_empty(self):
         x = t.features(pd.Series(["тест", "问"]), pd.Series(["", "答"]))
         self.assertTrue(np.isfinite(x).all().all())
+
+    def test_swap(self):
+        df = pd.DataFrame(dict(prompt=["q"], response_a=["a"], response_b=["b b"]))
+        other = df.rename(columns={"response_a": "response_b", "response_b": "response_a"})
+        np.testing.assert_allclose(t.compare(df), -t.compare(other))
