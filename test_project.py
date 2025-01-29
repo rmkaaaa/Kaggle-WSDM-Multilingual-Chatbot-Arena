@@ -24,3 +24,7 @@ class PairTests(unittest.TestCase):
         df = pd.DataFrame(dict(prompt=["q"], response_a=["a"], response_b=["b b"]))
         other = df.rename(columns={"response_a": "response_b", "response_b": "response_a"})
         np.testing.assert_allclose(t.compare(df), -t.compare(other))
+
+    def test_labels(self):
+        x, y = t.mirrored(pd.DataFrame({"x": [1, 2]}), np.array([1, 1]))
+        self.assertEqual(y.sum(), len(x) / 2)
