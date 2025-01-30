@@ -28,3 +28,8 @@ class PairTests(unittest.TestCase):
     def test_labels(self):
         x, y = t.mirrored(pd.DataFrame({"x": [1, 2]}), np.array([1, 1]))
         self.assertEqual(y.sum(), len(x) / 2)
+
+    def test_probability(self):
+        x = pd.DataFrame({"x": [1, -2, 0]})
+        model = t.linear().fit(x, [1, 0, 0])
+        np.testing.assert_allclose(t.predict(model, x) + t.predict(model, -x), 1)
