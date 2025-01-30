@@ -33,3 +33,8 @@ class PairTests(unittest.TestCase):
         x = pd.DataFrame({"x": [1, -2, 0]})
         model = t.linear().fit(x, [1, 0, 0])
         np.testing.assert_allclose(t.predict(model, x) + t.predict(model, -x), 1)
+
+    def test_submission(self):
+        result = pd.read_csv("submission.csv")
+        self.assertTrue(result.id.equals(pd.read_csv(t.DATA / "sample_submission.csv").id))
+        self.assertTrue(result.winner.isin(["model_a", "model_b"]).all())
