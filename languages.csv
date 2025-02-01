@@ -1,0 +1,13 @@
+language,size,mean
+English,4974,0.601729
+Russian,1246,0.617978
+Chinese,896,0.646205
+Vietnamese,626,0.626198
+German,302,0.543046
+unknown,248,0.616935
+Japanese,230,0.556522
+Korean,207,0.642512
+Spanish,182,0.648352
+French,137,0.583942
+Portuguese,103,0.621359
+Persian,52,0.634615
