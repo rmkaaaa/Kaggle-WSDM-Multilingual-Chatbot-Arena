@@ -25,4 +25,17 @@ Boosting won by just seven correct decisions over the blend. The [language break
 
 **Итог.** Бустинг улучшил точность на 2,77 процентного пункта относительно выбора более длинного ответа. Разрыв со смесью моделей мал, устойчивость преимущества на других разбиениях не проверялась.
 
+## Reproduce
+
+Place train.parquet, test.parquet, sample_submission.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
