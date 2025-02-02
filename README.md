@@ -10,4 +10,19 @@ The 48,439 pairs split into 38,775 training and 9,664 validation rows. Identical
 
 The three public test rows check the file format only. All reported figures come from one local split used to compare candidates.
 
+## Results
+
+| Model | Accuracy | Log loss |
+|---|---:|---:|
+| Training prior | 50.97% | 0.6930 |
+| Longer reply (60% confidence) | 58.28% | 0.6800 |
+| Length regression | 58.28% | 0.6806 |
+| All features, linear | 59.92% | 0.6623 |
+| Gradient boosting | **61.05%** | **0.6539** |
+| Equal blend | 60.98% | 0.6560 |
+
+Boosting won by just seven correct decisions over the blend. The [language breakdown](languages.csv) describes the blend on the twelve largest groups. Whitespace-based features behave differently across scripts, and surface features cannot establish factual correctness. [Exact scores](scores.csv).
+
+**Итог.** Бустинг улучшил точность на 2,77 процентного пункта относительно выбора более длинного ответа. Разрыв со смесью моделей мал, устойчивость преимущества на других разбиениях не проверялась.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
